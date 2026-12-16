@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 
 import * as child_process from 'child_process';
 import * as path from 'path';
+import * as fs from 'fs';
 
 import * as typeFormatter from './typeFormatter';
 import * as utils from './utils';
@@ -242,8 +243,8 @@ export class AngelscriptClangDocumentFormattingEditProvider implements vscode.Do
         return new Promise((resolve, reject) => {
             // Get the clang executable
             const clangExecutable = utils.getClangExecutable();
-            if (!clangExecutable) {
-                Logger.showErrorMessage("No clang-format executable found", Error(`Could not locate a clang executable at "${clangExecutable}". Please update the \`${utils.EXTENSION_ID}.${utils.EXECUTABLE_CONFIG_KEY}\` configuration`));
+            if (!fs.existsSync(clangExecutable)) {
+                Logger.showErrorMessage("No clang-format executable found", Error(`File does not exist: "${clangExecutable}". Please update the \`${utils.EXTENSION_ID}.${utils.EXECUTABLE_CONFIG_KEY}\` configuration`));
                 return reject("No clang-format executable");
             }
 

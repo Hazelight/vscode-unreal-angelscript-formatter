@@ -1,7 +1,6 @@
 import * as vscode from 'vscode';
 
 import * as path from 'path';
-import * as fs from 'fs';
 
 import { clangFormatPath } from 'clang-format-node';
 
@@ -89,11 +88,7 @@ export function getClangExecutable() {
         return clangFormatPath;
     }
 
-    if (fs.existsSync(clangExecutable)) {
-        return clangExecutable;
-    }
-
-    return null;
+    return clangExecutable;
 }
 
 
