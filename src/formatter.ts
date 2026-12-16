@@ -53,16 +53,9 @@ export class AngelscriptClangDocumentFormattingEditProvider implements vscode.Do
             return Promise.resolve([]);
         }
 
-        return new Promise((resolve, reject) => {
-            this.formatDocument(document, editRequest.range, options, token).then(edits => {
-                // Only allow edits with the given range
-                const filteredEdits = edits.filter(edit =>
-                    editRequest.range.contains(edit.range) && (!editRequest.validator || editRequest.validator(document, edit))
-                );
-
-                resolve(filteredEdits);
-            });
-        });
+        return this.formatDocument(document, editRequest.range, options, token).then(edits =>
+            edits.filter(edit => editRequest.range.contains(edit.range) && (!editRequest.validator || editRequest.validator(document, edit)))
+        );
     }
 
     /**
