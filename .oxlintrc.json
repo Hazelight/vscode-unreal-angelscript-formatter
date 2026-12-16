@@ -1,0 +1,9 @@
+{
+    "options": {
+        "typeAware": true
+    },
+    "rules": {
+        "eqeqeq": "warn",
+        "no-throw-literal": "warn"
+    }
+}

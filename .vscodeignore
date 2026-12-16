@@ -6,8 +6,8 @@ test/**
 .vscode-test.mjs
 .gitignore
 .yarnrc
-**/tsconfig.json
-**/.eslintrc.json
+tsconfig.json
+.oxlintrc.json
 **/*.map
 **/*.ts
 build_scripts/**

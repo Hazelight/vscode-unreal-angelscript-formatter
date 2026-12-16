@@ -3,10 +3,10 @@
   "displayName": "Unreal AngelScript Clang-Format",
   "description": "Format Unreal Engine AngelScript code using Clang-Format",
   "publisher": "Hazelight",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "icon": "resources/icon.png",
   "engines": {
-    "vscode": "^1.108.1"
+    "vscode": "^1.150.0"
   },
   "keywords": [
     "unreal",
@@ -63,26 +63,25 @@
     "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --external:clang-format-node",
     "esbuild": "npm run esbuild-base -- --sourcemap",
     "watch": "npm run esbuild-base -- --sourcemap --watch",
-    "lint": "eslint src --ext ts",
+    "lint": "oxlint src",
     "test": "tsc -p ./ && vscode-test",
     "watch-test": "tsc -p ./ --watch"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
-    "@types/node": "22.x",
+    "@types/node": "24.x",
     "@types/sax": "^1.2.7",
-    "@types/vscode": "^1.108.1",
-    "@typescript-eslint/eslint-plugin": "^8.54.0",
-    "@typescript-eslint/parser": "^8.54.0",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2",
-    "esbuild": "^0.27.2",
-    "eslint": "^9.39.2",
-    "mocha": "^11.7.5",
-    "typescript": "^5.9.3"
+    "@types/vscode": "^1.150.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^3.1.0",
+    "esbuild": "^0.28.2",
+    "mocha": "^12.0.3",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "clang-format-node": "^2.0.7",
-    "sax": "^1.4.4"
+    "clang-format-node": "^4.0.7",
+    "sax": "^1.6.2"
   }
 }
