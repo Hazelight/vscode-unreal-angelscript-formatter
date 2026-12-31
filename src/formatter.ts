@@ -18,6 +18,12 @@ interface IEditInfo {
     text: string;
 }
 
+// Give clang-format a C++ prefix of the same byte width so it can wrap before
+// the whole literal. Consume comments and quoted text without changing their contents.
+function maskStringPrefixes(text: string): string {
+    const tokens = /\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\\r\n])*'|(?:\b[fn])?"(?:\\.|[^"\\\r\n])*"/g;
+    return text.replace(tokens, token => token.startsWith('f') || token.startsWith('n') ? 'L' + token.slice(1) : token);
+}
 
 export class AngelscriptClangDocumentFormattingEditProvider implements vscode.DocumentFormattingEditProvider, vscode.DocumentRangeFormattingEditProvider, vscode.OnTypeFormattingEditProvider {
 
@@ -72,6 +78,10 @@ export class AngelscriptClangDocumentFormattingEditProvider implements vscode.Do
         const startLineTextEdited = startLineText.slice(0, editRange.start.character) + edit.text + startLineText.slice(editRange.end.character);
 
         if (editRange.isSingleLine) {
+            // BreakStringLiterals would copy the temporary L prefix into the document.
+            if (edit.length === 0 && /^"\r?\n[ \t]*L"$/.test(edit.text))
+                return false;
+
             // Prevent certain spaces from being added
             if (edit.length === 0 && edit.text === " ") {
                 const testRange = new vscode.Range(
@@ -274,7 +284,7 @@ export class AngelscriptClangDocumentFormattingEditProvider implements vscode.Do
             let stdout = "";
             let stderr = "";
             const clangProcess = child_process.spawn(clangExecutable, clangFormatArguments, { cwd: workingPath });
-            clangProcess.stdin.end(documentText);
+            clangProcess.stdin.end(maskStringPrefixes(documentText));
             clangProcess.stdout.on('data', chunk => stdout += chunk);
             clangProcess.stderr.on('data', chunk => stderr += chunk);
 
